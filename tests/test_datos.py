@@ -1,4 +1,4 @@
-from datos import Registro
+from datos import Registro, carpeta_drive
 
 
 def test_dos_pcs_comparten(tmp_path):
@@ -27,3 +27,14 @@ def test_recupera_desde_drive(tmp_path):
     nuevo = Registro(tmp_path / "otro", drive, "OFICINA")
     nuevo.agregar("sesion", nota="2")
     assert [e["nota"] for e in nuevo.leer()] == ["1", "2"]
+
+
+def test_encuentra_carpeta_propia_o_compartida(tmp_path, monkeypatch):
+    monkeypatch.delenv("IDIOMAS_DRIVE", raising=False)
+    assert carpeta_drive([tmp_path / "no_existe", tmp_path]) is None
+    compartida = tmp_path / ".shortcut-targets-by-id" / "abc" / "Backup-Estudios-IA" / "Idiomas" / "Avance"
+    compartida.mkdir(parents=True)
+    assert carpeta_drive([tmp_path]) == compartida
+    propia = tmp_path / "Mi unidad" / "Backup-Estudios-IA" / "Idiomas" / "Avance"
+    propia.mkdir(parents=True)
+    assert carpeta_drive([tmp_path]) == propia

@@ -182,4 +182,7 @@ with tab_hoy:
     pagina_hoy()
 with tab_plan:
     pagina_plan()
-st.caption(f"Datos compartidos entre tus PCs: {drive}" if drive else "Datos guardados solo en este PC.")
+if drive:
+    st.caption("Avance compartido entre tus PCs por Google Drive.")
+else:
+    st.warning("No encuentro la carpeta de Google Drive: el avance queda solo en este PC. Revisa que Drive esté abierto.")

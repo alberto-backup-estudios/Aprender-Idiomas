@@ -1,7 +1,7 @@
 """Registro en archivos: uno por PC, solo se agregan líneas.
 
 Cada PC escribe únicamente su archivo, así Drive nunca tiene dos versiones del mismo.
-La copia compartida se usa solo si existe la carpeta <Mi unidad>\\Idiomas (o IDIOMAS_DRIVE).
+La copia compartida va en Backup-Estudios-IA\\Idiomas\\Avance de Google Drive (o en IDIOMAS_DRIVE), si existe.
 """
 import json
 import os
@@ -14,13 +14,17 @@ from pathlib import Path
 LOCAL = Path(os.environ.get("IDIOMAS_DATOS") or Path(__file__).parent / "datos")
 
 
-def carpeta_drive():
-    fija = os.environ.get("IDIOMAS_DRIVE")
-    candidatas = [Path(fija)] if fija else [Path(f"{u}:/Mi unidad/Idiomas") for u in string.ascii_uppercase[2:]]
-    for c in candidatas:
+def carpeta_drive(unidades=None):
+    """Busca la carpeta en Drive para escritorio: propia (Mi unidad) o compartida por otra cuenta."""
+    if os.environ.get("IDIOMAS_DRIVE"):
+        fija = Path(os.environ["IDIOMAS_DRIVE"])
+        return fija if fija.is_dir() else None
+    destino = "Backup-Estudios-IA/Idiomas/Avance"
+    for u in unidades or [Path(f"{x}:/") for x in string.ascii_uppercase[3:]]:
         try:
-            if c.is_dir():
-                return c
+            for c in [u / "Mi unidad" / destino, *sorted(u.glob(f".shortcut-targets-by-id/*/{destino}"))]:
+                if c.is_dir():
+                    return c
         except OSError:
             pass
     return None
