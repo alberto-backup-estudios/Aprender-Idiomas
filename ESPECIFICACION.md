@@ -16,7 +16,8 @@ Versión 1 · 21 de diciembre de 2026 · Autor: Alberto
 - **Vídeos (D5)**: se abren con un enlace a YouTube; la app no accede a la cuenta de YouTube de Alberto.
 - **Zona horaria (D9)**: la del PC.
 - **Repositorio**: público, por si a alguien le sirve. Sin datos de avance, claves ni correos.
-- **Sin cambios**: D7 y D8.
+- **Tarjetas (cambia D8)**: se estudian dentro de la app, sin instalar Anki. La repetición espaciada está en `tarjetas.py`, con 15 nuevas al día en el idioma que toca y solo repaso en el otro. Las maduras (21 días o más) se cuentan solas. Los mazos (Goethe A1 traducido al español y 4350 Palabras en italiano) están en Google Drive, no en este repositorio; `preparar_mazos.py` los convierte.
+- **Sin cambios**: D7.
 
 ---
 

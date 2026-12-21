@@ -7,6 +7,8 @@ from pathlib import Path
 import streamlit as st
 
 import logica
+import pagina_tarjetas
+import pagina_videos
 from datos import Registro, carpeta_drive
 
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
@@ -18,6 +20,18 @@ drive = carpeta_drive()
 registro = Registro(drive=drive)
 eventos = registro.leer()
 hoy = date.fromisoformat(os.environ["IDIOMAS_HOY"]) if os.environ.get("IDIOMAS_HOY") else date.today()
+
+
+# Streamlit olvida los controles de una página que no se muestra: se conservan al cambiar de pestaña.
+for k in list(st.session_state):
+    if k.startswith(("b_", "m_", "corta_")):
+        st.session_state[k] = st.session_state[k]
+
+
+def ir_a(pagina, idioma=None):
+    st.session_state["pagina"] = pagina
+    if idioma:
+        st.session_state["idioma_tarjetas"] = idioma
 
 
 def nombre(idioma):
@@ -64,8 +78,9 @@ def avance(idioma, p):
     with st.container(border=True):
         st.markdown(f"**{nombre(idioma)}: etapa {n} completada.**")
         if revision:
+            r = pagina_tarjetas.resumen(drive, idioma, hoy)
             st.write(f"Toca revisión. Meta: entender {revision['video_pct']} % de 5 minutos sin subtítulos "
-                     f"y {revision['tarjetas']} tarjetas maduras en Anki.")
+                     f"y {revision['tarjetas']} tarjetas maduras" + (f" (tienes {r['maduras']})." if r else "."))
         a, b = st.columns(2)
         if not p["ultima"] and a.button(f"Pasar a la etapa {n + 1}", type="primary", key=f"pasar_{idioma}"):
             guardar("avance", f"{nombre(idioma)}: ahora estás en la etapa {n + 1}.", idioma=idioma, de=n, a=n + 1)
@@ -93,11 +108,11 @@ def formulario(idioma, etapa, dia, clave):
         temporizador(bloques)
     with st.form(f"registrar_{clave}"):
         st.markdown("**Registrar sesión**")
-        opciones = [r["nombre"] for r in logica.recursos(plan, idioma, etapa) if r["nombre"] != "Anki"]
+        opciones = [r["nombre"] for r in logica.recursos(plan, idioma, etapa) ]
         material = st.selectbox("Material principal", opciones, index=0 if opciones else None,
                                 accept_new_options=True, help="Elige de la lista, o escribe otro o pega un enlace.")
         entendido = st.slider("Cuánto entendí (%)", 0, 100, 50, 5)
-        tarjetas = st.number_input("Tarjetas nuevas de Anki (opcional)", 0, 500, None)
+        r = pagina_tarjetas.resumen(drive, idioma, hoy)
         nota = st.text_input("Nota (opcional)")
         if st.form_submit_button("Registrar sesión", type="primary"):
             if not hechos:
@@ -105,7 +120,7 @@ def formulario(idioma, etapa, dia, clave):
             else:
                 guardar("sesion", "Sesión registrada.", idioma=idioma, fecha=dia.isoformat(), etapa=etapa,
                         modo="corta" if corta else "completa", bloques=hechos,
-                        minutos=sum(b["min"] for b in hechos), entendido=entendido, tarjetas=tarjetas,
+                        minutos=sum(b["min"] for b in hechos), entendido=entendido, tarjetas=r and r["nuevas_hoy"],
                         material=material, nota=nota.strip())
 
 
@@ -126,6 +141,13 @@ def pagina_hoy():
     st.caption(plan["idiomas"][idioma]["nota"])
     with st.expander("Material de esta etapa"):
         mostrar_recursos(idioma, p["etapa"])
+    for v in pagina_videos.recomendados(plan, eventos, idioma, hoy, 2):
+        st.markdown(f"🎬 [{v['titulo'].replace('[', '(').replace(']', ')')}]({pagina_videos.enlace(v)})  \n"
+                    f":gray[{pagina_videos.detalle(v)}]")
+    r = pagina_tarjetas.resumen(drive, idioma, hoy)
+    if r:
+        st.button(f"Estudiar tarjetas: {r['pendientes']} por repasar y {r['nuevas']} nuevas", on_click=ir_a,
+                  args=("Tarjetas", idioma))
 
     hechas = logica.del_dia(eventos, "sesion", idioma, hoy)
     if hechas:
@@ -139,9 +161,13 @@ def pagina_hoy():
     minutos = plan["anki_cruzado_min"]
     with st.container(border=True):
         if logica.del_dia(eventos, "anki_cruzado", otro, hoy):
-            st.write(f"✅ Anki de {nombre(otro).lower()}, {minutos} min")
-        elif st.button(f"Hice {minutos} min de Anki de {nombre(otro).lower()} (solo repaso)"):
-            guardar("anki_cruzado", "Anki registrado.", idioma=otro, fecha=hoy.isoformat(), minutos=minutos)
+            st.write(f"✅ Tarjetas de {nombre(otro).lower()}, {minutos} min")
+        else:
+            st.write(f"Además: {minutos} min de tarjetas de {nombre(otro).lower()}, solo repaso.")
+            a, b = st.columns(2)
+            a.button("Repasar", on_click=ir_a, args=("Tarjetas", otro))
+            if b.button("Ya las hice"):
+                guardar("anki_cruzado", "Repaso registrado.", idioma=otro, fecha=hoy.isoformat(), minutos=minutos)
 
 
 def pagina_plan():
@@ -177,10 +203,16 @@ def pagina_plan():
 
 if "aviso" in st.session_state:
     st.toast(st.session_state.pop("aviso"))
-tab_hoy, tab_plan = st.tabs(["Hoy", "Plan"])
-with tab_hoy:
+st.session_state.setdefault("pagina", "Hoy")
+pagina = st.segmented_control("Página", ["Hoy", "Tarjetas", "Videos", "Plan"], key="pagina",
+                              label_visibility="collapsed") or "Hoy"
+if pagina == "Hoy":
     pagina_hoy()
-with tab_plan:
+elif pagina == "Tarjetas":
+    pagina_tarjetas.pagina(plan, drive, hoy, logica.que_toca(plan, hoy)[0])
+elif pagina == "Videos":
+    pagina_videos.pagina(plan, eventos, hoy, logica.que_toca(plan, hoy)[0], guardar)
+else:
     pagina_plan()
 if drive:
     st.caption("Avance compartido entre tus PCs por Google Drive.")

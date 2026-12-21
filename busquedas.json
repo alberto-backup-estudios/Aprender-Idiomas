@@ -1,0 +1,302 @@
+{
+ "it": {
+  "canales": [
+   "EasyItalian"
+  ],
+  "excluir": [
+   "learn italian",
+   "in english",
+   "aprende italiano",
+   "aprender italiano",
+   "impara l'inglese"
+  ],
+  "niveles": [
+   [
+    "principianti",
+    "a1",
+    "facile",
+    "lento",
+    "beginner"
+   ],
+   [
+    "a2",
+    "facile",
+    "lento",
+    "b1"
+   ],
+   [
+    "b1",
+    "b2",
+    "intermedio"
+   ]
+  ],
+  "alto": [
+   "avanzato",
+   "c1",
+   "c2",
+   "advanced"
+  ],
+  "base": "italiano",
+  "etapas": [
+   {
+    "buscar": "pronuncia saluti",
+    "claves": [
+     "pronuncia",
+     "alfabeto",
+     "saluti",
+     "presentarsi"
+    ]
+   },
+   {
+    "buscar": "famiglia",
+    "claves": [
+     "famiglia",
+     "parenti",
+     "genitori",
+     "fratelli"
+    ]
+   },
+   {
+    "buscar": "routine quotidiana",
+    "claves": [
+     "giornata",
+     "routine",
+     "mattina",
+     "quotidiana"
+    ]
+   },
+   {
+    "buscar": "ristorante spesa",
+    "claves": [
+     "ristorante",
+     "bar",
+     "spesa",
+     "mercato",
+     "cibo",
+     "mangiare"
+    ]
+   },
+   {
+    "buscar": "indicazioni stradali città",
+    "claves": [
+     "città",
+     "indicazioni",
+     "strada",
+     "piazza"
+    ]
+   },
+   {
+    "buscar": "weekend passato prossimo",
+    "claves": [
+     "weekend",
+     "fine",
+     "settimana",
+     "sabato",
+     "domenica",
+     "passato"
+    ]
+   },
+   {
+    "buscar": "viaggio racconto",
+    "claves": [
+     "viaggio",
+     "viaggi",
+     "vacanza",
+     "treno"
+    ]
+   },
+   {
+    "buscar": "gusti opinioni intervista",
+    "claves": [
+     "piace",
+     "gusti",
+     "opinione",
+     "preferisci"
+    ]
+   },
+   {
+    "buscar": "ricordi infanzia",
+    "claves": [
+     "ricordi",
+     "infanzia",
+     "bambino",
+     "imperfetto"
+    ]
+   },
+   {
+    "buscar": "progetti futuro desideri",
+    "claves": [
+     "futuro",
+     "sogni",
+     "progetti",
+     "vorrei"
+    ]
+   },
+   {
+    "buscar": "notizie telegiornale",
+    "claves": [
+     "notizie",
+     "telegiornale",
+     "attualità",
+     "giornale"
+    ]
+   },
+   {
+    "buscar": "scene serie film",
+    "claves": [
+     "film",
+     "serie",
+     "scena",
+     "cinema"
+    ]
+   }
+  ]
+ },
+ "de": {
+  "canales": [
+   "EasyGerman"
+  ],
+  "excluir": [
+   "learn german",
+   "in english",
+   "aprende alemán",
+   "aprender alemán"
+  ],
+  "niveles": [
+   [
+    "anfänger",
+    "a1",
+    "langsam",
+    "einfach",
+    "beginner"
+   ],
+   [
+    "a1",
+    "a2",
+    "langsam",
+    "einfach"
+   ],
+   [
+    "a2",
+    "b1"
+   ]
+  ],
+  "alto": [
+   "fortgeschrittene",
+   "c1",
+   "c2",
+   "advanced"
+  ],
+  "base": "Deutsch",
+  "etapas": [
+   {
+    "buscar": "Aussprache Alphabet",
+    "claves": [
+     "aussprache",
+     "alphabet",
+     "laute",
+     "umlaute"
+    ]
+   },
+   {
+    "buscar": "sich vorstellen",
+    "claves": [
+     "vorstellen",
+     "name",
+     "kommen",
+     "beruf"
+    ]
+   },
+   {
+    "buscar": "Alltag Fragen Dialog",
+    "claves": [
+     "fragen",
+     "dialog",
+     "alltag",
+     "wer",
+     "was",
+     "wo"
+    ]
+   },
+   {
+    "buscar": "Uhrzeit Zahlen einkaufen",
+    "claves": [
+     "zahlen",
+     "uhrzeit",
+     "preis",
+     "einkaufen",
+     "datum"
+    ]
+   },
+   {
+    "buscar": "Essen Akkusativ",
+    "claves": [
+     "essen",
+     "akkusativ",
+     "nicht",
+     "kein",
+     "einkaufen"
+    ]
+   },
+   {
+    "buscar": "Tagesablauf trennbare Verben",
+    "claves": [
+     "tagesablauf",
+     "alltag",
+     "aufstehen",
+     "trennbare"
+    ]
+   },
+   {
+    "buscar": "Wochenende Perfekt",
+    "claves": [
+     "wochenende",
+     "perfekt",
+     "gemacht"
+    ]
+   },
+   {
+    "buscar": "Wohnung Dativ Stadt",
+    "claves": [
+     "wohnung",
+     "dativ",
+     "stadt",
+     "weg"
+    ]
+   },
+   {
+    "buscar": "weil dass wenn",
+    "claves": [
+     "weil",
+     "dass",
+     "warum",
+     "nebensatz"
+    ]
+   },
+   {
+    "buscar": "Nachrichten langsam",
+    "claves": [
+     "nachrichten",
+     "langsam",
+     "news"
+    ]
+   },
+   {
+    "buscar": "Straßeninterviews",
+    "claves": [
+     "interview",
+     "straße",
+     "leute"
+    ]
+   },
+   {
+    "buscar": "Geschichten hören",
+    "claves": [
+     "geschichte",
+     "hören",
+     "podcast"
+    ]
+   }
+  ]
+ }
+}

@@ -46,11 +46,12 @@ def guardar_archivo(ruta, eventos):
 
 
 class Registro:
-    def __init__(self, local=None, drive=None, pc=None):
+    def __init__(self, local=None, drive=None, pc=None, prefijo="registro"):
         self.local = Path(local or LOCAL)
         self.drive = Path(drive) if drive else None
         self.pc = pc or platform.node()
-        self.nombre = f"registro_{self.pc}.jsonl"
+        self.prefijo = prefijo
+        self.nombre = f"{prefijo}_{self.pc}.jsonl"
 
     def _propios(self):
         """Une la copia local y la de Drive de este PC, y repone la que esté incompleta."""
@@ -68,16 +69,17 @@ class Registro:
     def leer(self):
         eventos = self._propios()
         if self.drive:
-            for ruta in sorted(self.drive.glob("registro_*.jsonl")):
+            for ruta in sorted(self.drive.glob(f"{self.prefijo}_*.jsonl")):
                 if ruta.name != self.nombre:
                     eventos = eventos + leer_archivo(ruta)
         return eventos
 
-    def agregar(self, tipo, **campos):
+    def agregar(self, tipo, sincronizar=True, **campos):
         evento = {"id": uuid.uuid4().hex, "ts": datetime.now(timezone.utc).isoformat(), "pc": self.pc,
                   "tipo": tipo, **campos}
         self.local.mkdir(parents=True, exist_ok=True)
         with open(self.local / self.nombre, "a", encoding="utf-8") as f:
             f.write(json.dumps(evento, ensure_ascii=False) + "\n")
-        self._propios()
+        if sincronizar:
+            self._propios()
         return evento
