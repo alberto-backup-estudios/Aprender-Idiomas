@@ -91,13 +91,15 @@ def sirve(v, cfg, idioma, bloqueados, vistos):
         return False
     if v["idioma"] and v["idioma"].split("-")[0] != idioma:
         return False
-    return v["confianza"] or not contiene(v["titulo"].lower(), cfg["excluir"])
+    titulo = v["titulo"].lower()
+    return not contiene(titulo, cfg["otros"]) and (v["confianza"] or not contiene(titulo, cfg["excluir"]))
 
 
 def puntaje(v, cfg, etapa, fase, nivel_, afinidad, hoy):
     titulo = v["titulo"].lower()
     texto = titulo + " " + v["descripcion"].lower()
-    p = 25 * v["confianza"] + 10 * afinidad.get(v["canal"], 0) + 15 * v["subtitulos"]
+    confianza = v["confianza"] and etapa >= cfg["confianza_desde"]
+    p = 25 * confianza + 10 * afinidad.get(v["canal"], 0) + 15 * v["subtitulos"]
     p += 15 * contiene(texto, cfg["niveles"][nivel_])
     p -= 15 * (fase == 1 and contiene(texto, cfg["alto"]))
     p += 10 * bool(bloque(v["seg"])) + 10 * contiene(titulo, cfg["etapas"][etapa - 1]["claves"])

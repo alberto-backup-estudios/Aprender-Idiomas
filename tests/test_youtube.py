@@ -41,7 +41,8 @@ def test_filtros():
     s = lambda x: yt.sirve(x, CFG["it"], "it", {"malo"}, {"visto"})
     assert s(v()) and s(v(idioma=None)) and s(v(titulo="Learn Italian in the street", confianza=True))
     assert not any(s(x) for x in (v(seg=60), v(seg=3000), v(idioma="en-US"), v(canal="malo"), v("visto"),
-                                  v(titulo="Learn Italian fast")))
+                                  v(titulo="Learn Italian fast"),
+                                  v(titulo="Saluti in francese per principianti")))
 
 
 def test_puntaje():
@@ -49,6 +50,7 @@ def test_puntaje():
     assert p(v()) == 55
     assert p(v(confianza=True)) == 80 and p(v(), {"c": -2}) == 35 and p(v(publicado="2015-01-01T00:00:00Z")) == 45
     assert p(v(titulo="La famiglia C1 per principianti")) == 40
+    assert yt.puntaje(v(titulo="Pronuncia per principianti", confianza=True), CFG["it"], 1, 1, 0, {}, HOY) == 55
 
 
 def test_opiniones():
@@ -66,7 +68,7 @@ def test_busqueda_cache_y_cuota(tmp_path):
     b = yt.Buscador(tmp_path)
     assert b.usadas(HOY) == 303
     r = b.recomendados("it", CFG["it"], 1, 1, [], HOY)
-    assert len(r) == 4 and r[0]["id"] == "e1" and {yt.bloque(x["seg"]) for x in r} == {"intensiva", "extensa"}
+    assert len(r) == 4 and {yt.bloque(x["seg"]) for x in r} == {"intensiva", "extensa"}
     assert b.candidatos("it", 1, HOY + timedelta(days=7)) is None
     b.datos["cuota"][HOY.isoformat()] = 2900
     with pytest.raises(yt.ErrorYouTube):

@@ -16,13 +16,22 @@
     "a1",
     "facile",
     "lento",
-    "beginner"
+    "beginner",
+    "beginners",
+    "stranieri",
+    "super easy",
+    "slow italian",
+    "comprehensible input",
+    "a0"
    ],
    [
     "a2",
     "facile",
     "lento",
-    "b1"
+    "b1",
+    "super easy",
+    "slow italian",
+    "comprehensible input"
    ],
    [
     "b1",
@@ -150,6 +159,18 @@
      "cinema"
     ]
    }
+  ],
+  "confianza_desde": 2,
+  "otros": [
+   "francese",
+   "inglese",
+   "spagnolo",
+   "tedesco",
+   "portoghese",
+   "francés",
+   "spanish",
+   "french",
+   "german"
   ]
  },
  "de": {
@@ -168,13 +189,21 @@
     "a1",
     "langsam",
     "einfach",
-    "beginner"
+    "beginner",
+    "beginners",
+    "super easy",
+    "slow german",
+    "comprehensible input",
+    "a0"
    ],
    [
     "a1",
     "a2",
     "langsam",
-    "einfach"
+    "einfach",
+    "super easy",
+    "slow german",
+    "comprehensible input"
    ],
    [
     "a2",
@@ -297,6 +326,17 @@
      "podcast"
     ]
    }
+  ],
+  "confianza_desde": 5,
+  "otros": [
+   "spanisch",
+   "englisch",
+   "französisch",
+   "italienisch",
+   "spanish",
+   "french",
+   "italian",
+   "pronunciación"
   ]
  }
 }
