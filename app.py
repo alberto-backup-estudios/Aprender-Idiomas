@@ -1,0 +1,185 @@
+import json
+import os
+import time
+from datetime import date
+from pathlib import Path
+
+import streamlit as st
+
+import logica
+from datos import Registro, carpeta_drive
+
+DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+COLOR = {"it": "green", "de": "orange"}
+
+st.set_page_config(page_title="Idiomas", page_icon="🎧", layout="centered")
+plan = json.loads((Path(__file__).parent / "plan.json").read_text(encoding="utf-8"))
+drive = carpeta_drive()
+registro = Registro(drive=drive)
+eventos = registro.leer()
+hoy = date.fromisoformat(os.environ["IDIOMAS_HOY"]) if os.environ.get("IDIOMAS_HOY") else date.today()
+
+
+def nombre(idioma):
+    return plan["idiomas"][idioma]["nombre"]
+
+
+def guardar(tipo, aviso, **campos):
+    registro.agregar(tipo, **campos)
+    st.session_state["aviso"] = aviso
+    st.rerun()
+
+
+def mostrar_recursos(idioma, etapa):
+    for r in logica.recursos(plan, idioma, etapa):
+        titulo = f"[{r['nombre']}]({r['url']})" if r["url"] else r["nombre"]
+        st.markdown(f"- {titulo}: {r['para'].lower()}")
+
+
+@st.fragment(run_every=1)
+def temporizador(bloques):
+    fin = st.session_state.get("fin")
+    if fin:
+        resta = int(fin - time.time())
+        if resta > 0:
+            st.metric(st.session_state["fin_nombre"], f"{resta // 60:02d}:{resta % 60:02d}")
+        else:
+            st.success(f"Terminó: {st.session_state['fin_nombre']}")
+        if st.button("Detener temporizador"):
+            del st.session_state["fin"]
+            st.rerun(scope="fragment")
+        return
+    elegido = st.selectbox("Bloque", [f"{b['nombre']} ({b['min']} min)" for b in bloques])
+    if st.button("Iniciar temporizador"):
+        b = next(b for b in bloques if elegido == f"{b['nombre']} ({b['min']} min)")
+        st.session_state.update(fin=time.time() + b["min"] * 60, fin_nombre=b["nombre"])
+        st.rerun(scope="fragment")
+
+
+def avance(idioma, p):
+    if not p["completa"]:
+        return
+    n = p["etapa"]
+    revision = plan["idiomas"][idioma]["revisiones"].get(str(n))
+    with st.container(border=True):
+        st.markdown(f"**{nombre(idioma)}: etapa {n} completada.**")
+        if revision:
+            st.write(f"Toca revisión. Meta: entender {revision['video_pct']} % de 5 minutos sin subtítulos "
+                     f"y {revision['tarjetas']} tarjetas maduras en Anki.")
+        a, b = st.columns(2)
+        if not p["ultima"] and a.button(f"Pasar a la etapa {n + 1}", type="primary", key=f"pasar_{idioma}"):
+            guardar("avance", f"{nombre(idioma)}: ahora estás en la etapa {n + 1}.", idioma=idioma, de=n, a=n + 1)
+        if b.button("Repetir la etapa", key=f"repetir_{idioma}"):
+            guardar("avance", f"{nombre(idioma)}: repites la etapa {n}.", idioma=idioma, de=n, a=n)
+
+
+def formulario(idioma, etapa, dia, clave):
+    rutina = plan["idiomas"][idioma]["rutina"]
+    corta = False
+    if rutina[0]["min_corta"] is not None:
+        corta = st.toggle("Hoy no puedo completa: versión corta", key=f"corta_{clave}")
+    bloques = [{"nombre": b["nombre"], "min": b["min_corta"] if corta else b["min"], "que": b["descripcion"]}
+               for b in rutina]
+    bloques = [b for b in bloques if b["min"]]
+    hechos = []
+    for b in bloques:
+        c1, c2 = st.columns([4, 1], vertical_alignment="center")
+        listo = c1.checkbox(f"**{b['nombre']}**", key=f"b_{clave}_{corta}_{b['nombre']}")
+        c1.caption(b["que"])
+        minutos = c2.number_input("min", 0, 240, b["min"], key=f"m_{clave}_{corta}_{b['nombre']}")
+        if listo:
+            hechos.append({"nombre": b["nombre"], "min": minutos})
+    with st.expander("Temporizador"):
+        temporizador(bloques)
+    with st.form(f"registrar_{clave}"):
+        st.markdown("**Registrar sesión**")
+        opciones = [r["nombre"] for r in logica.recursos(plan, idioma, etapa) if r["nombre"] != "Anki"]
+        material = st.selectbox("Material principal", opciones, index=0 if opciones else None,
+                                accept_new_options=True, help="Elige de la lista, o escribe otro o pega un enlace.")
+        entendido = st.slider("Cuánto entendí (%)", 0, 100, 50, 5)
+        tarjetas = st.number_input("Tarjetas nuevas de Anki (opcional)", 0, 500, None)
+        nota = st.text_input("Nota (opcional)")
+        if st.form_submit_button("Registrar sesión", type="primary"):
+            if not hechos:
+                st.error("Marca al menos un bloque hecho.")
+            else:
+                guardar("sesion", "Sesión registrada.", idioma=idioma, fecha=dia.isoformat(), etapa=etapa,
+                        modo="corta" if corta else "completa", bloques=hechos,
+                        minutos=sum(b["min"] for b in hechos), entendido=entendido, tarjetas=tarjetas,
+                        material=material, nota=nota.strip())
+
+
+def pagina_hoy():
+    idioma, otro = logica.que_toca(plan, hoy)
+    st.caption(f"{DIAS[hoy.weekday()].capitalize()} {hoy:%d-%m-%Y} · Racha: {logica.racha(plan, eventos, hoy)} días")
+    for c in plan["idiomas"]:
+        avance(c, logica.progreso(plan, eventos, c))
+    if idioma is None:
+        st.header("Descanso")
+        st.write("Hoy no toca estudiar. Si quieres, mira un video por gusto.")
+        return
+    p = logica.progreso(plan, eventos, idioma)
+    e = logica.etapas(plan, eventos, idioma)[p["etapa"] - 1]
+    st.header(f":{COLOR[idioma]}[{nombre(idioma)}] · etapa {p['etapa']}")
+    st.markdown(f"**{e['tema']}**  \nReconocer: {e['gramatica']}  \nMeta: {e['meta']}")
+    st.progress(min(p["hechas"] / p["objetivo"], 1.0), f"Sesión {p['hechas']} de {p['objetivo']} de la etapa")
+    st.caption(plan["idiomas"][idioma]["nota"])
+    with st.expander("Material de esta etapa"):
+        mostrar_recursos(idioma, p["etapa"])
+
+    hechas = logica.del_dia(eventos, "sesion", idioma, hoy)
+    if hechas:
+        s = hechas[-1]
+        st.success(f"Hecho: {s['minutos']} min, entendiste {s['entendido']} %.")
+        if st.button("Deshacer este registro"):
+            guardar("borrar", "Registro deshecho.", ref=s["id"])
+    else:
+        formulario(idioma, p["etapa"], hoy, f"{hoy}_{idioma}")
+
+    minutos = plan["anki_cruzado_min"]
+    with st.container(border=True):
+        if logica.del_dia(eventos, "anki_cruzado", otro, hoy):
+            st.write(f"✅ Anki de {nombre(otro).lower()}, {minutos} min")
+        elif st.button(f"Hice {minutos} min de Anki de {nombre(otro).lower()} (solo repaso)"):
+            guardar("anki_cruzado", "Anki registrado.", idioma=otro, fecha=hoy.isoformat(), minutos=minutos)
+
+
+def pagina_plan():
+    idioma = st.segmented_control("Idioma", list(plan["idiomas"]), format_func=nombre, default="it") or "it"
+    p = logica.progreso(plan, eventos, idioma)
+    for e in logica.etapas(plan, eventos, idioma):
+        n = e["numero"]
+        marca = "▶ " if n == p["etapa"] else ""
+        revision = f" · {e['revision']}" if e["revision"] else ""
+        with st.expander(f"{marca}Etapa {n} (fase {e['fase']}): {e['tema']}{revision}", expanded=n == p["etapa"]):
+            st.markdown(f"Reconocer: {e['gramatica']}  \nMeta: {e['meta']}")
+            mostrar_recursos(idioma, n)
+            if st.toggle("Editar", key=f"ed_{idioma}_{n}"):
+                with st.form(f"editar_{idioma}_{n}"):
+                    nuevo = {"tema": st.text_input("Tema", e["tema"]),
+                             "gramatica": st.text_input("Reconocer", e["gramatica"]),
+                             "meta": st.text_input("Meta", e["meta"])}
+                    if st.form_submit_button("Guardar cambios"):
+                        cambios = {k: v.strip() for k, v in nuevo.items() if v.strip() and v.strip() != e[k]}
+                        if cambios:
+                            guardar("edicion", "Etapa actualizada.", idioma=idioma, etapa=n, cambios=cambios)
+    st.subheader("Historial")
+    historia = [x for x in logica.vigentes(eventos) if x["tipo"] in ("avance", "edicion") and x["idioma"] == idioma]
+    if not historia:
+        st.caption("Sin cambios todavía.")
+    for x in reversed(historia):
+        if x["tipo"] == "avance":
+            texto = f"repetir etapa {x['de']}" if x["a"] == x["de"] else f"de la etapa {x['de']} a la {x['a']}"
+        else:
+            texto = f"etapa {x['etapa']}: " + "; ".join(f"{k} → {v}" for k, v in x["cambios"].items())
+        st.write(f"{x['ts'][:10]} · {texto}")
+
+
+if "aviso" in st.session_state:
+    st.toast(st.session_state.pop("aviso"))
+tab_hoy, tab_plan = st.tabs(["Hoy", "Plan"])
+with tab_hoy:
+    pagina_hoy()
+with tab_plan:
+    pagina_plan()
+st.caption(f"Datos compartidos entre tus PCs: {drive}" if drive else "Datos guardados solo en este PC.")

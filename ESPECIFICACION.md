@@ -8,14 +8,15 @@ Versión 1 · 21 de diciembre de 2026 · Autor: Alberto
 
 ## 0. Decisiones de Alberto (21 de diciembre de 2026)
 
-> **Esta sección manda** sobre el resto del documento cuando haya diferencias. Los servicios, accesos y la tarea programada están pendientes de aprobación antes de construir.
+> **Esta sección manda** sobre el resto del documento cuando haya diferencias.
 
-- **Stack (cambia D1, D2 y D3)**: Python + **Streamlit** en Google Cloud Run, con login de Google limitado a la cuenta de Alberto. Sin Next.js, Supabase ni Vercel. Los datos van en una planilla privada de Google Sheets, nunca en este repositorio. El modelo de la sección 6 se adapta a pestañas.
-- **Móvil (cambia D4)**: página de Streamlit con diseño para teléfono y tablet, con acceso directo en la pantalla de inicio. No es PWA. Cada casilla se guarda al marcarla, porque la conexión se corta al bloquear el teléfono. Alberto puede instalar apps de apoyo (Anki, YouTube, podcasts).
-- **IA (cambia D6, 8.5, 8.7 y 9.2)**: **sin API de Anthropic**. La evaluación de vídeos y las propuestas de ajuste del plan las hace Claude con la suscripción personal de Alberto, en una tarea programada de tarde-noche, solo para su uso. La app nunca llama a Claude: deja candidatos pendientes y muestra los resultados cuando están. Mientras tanto usa la puntuación por reglas (8.4).
+- **Dónde corre (cambia D1 a D4)**: Python + **Streamlit** en el computador, en dos PCs (oficina y casa). No se usa en el teléfono. Sin servidor, login, Next.js, Supabase ni Vercel. Se abre con `iniciar.bat`.
+- **Datos (cambia la sección 6)**: archivos locales, uno por PC, donde solo se agregan líneas. Cada PC escribe el suyo y la app los lee juntos. Se comparten por Google Drive para escritorio, nunca por este repositorio.
+- **IA (cambia D6, 8.5, 8.7 y 9.2)**: **sin API de Anthropic**. Los vídeos se ordenan con reglas (8.4); Claude los evalúa solo en sesiones que pida Alberto, con su suscripción. Sin tarea programada.
+- **Vídeos (D5)**: se abren con un enlace a YouTube; la app no accede a la cuenta de YouTube de Alberto.
+- **Zona horaria (D9)**: la del PC.
 - **Repositorio**: público, por si a alguien le sirve. Sin datos de avance, claves ni correos.
-- **Zona horaria (D9)**: `America/Santiago`, supuesto por confirmar.
-- **Sin cambios**: D5, D7 y D8.
+- **Sin cambios**: D7 y D8.
 
 ---
 

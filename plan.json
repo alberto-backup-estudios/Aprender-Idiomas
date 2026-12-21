@@ -1,0 +1,401 @@
+{
+ "calendario": {
+  "0": "it",
+  "1": "de",
+  "2": "it",
+  "3": "de",
+  "4": "it",
+  "5": "de",
+  "6": null
+ },
+ "anki_cruzado_min": 5,
+ "idiomas": {
+  "it": {
+   "nombre": "Italiano",
+   "sesiones_por_etapa": 6,
+   "etapas": [
+    {
+     "numero": 1,
+     "fase": 1,
+     "tema": "Sonidos y saludos",
+     "gramatica": "Pronunciación, essere y avere",
+     "meta": "Distinguir c, g, gli, gn y consonantes dobles al oírlos",
+     "revision": ""
+    },
+    {
+     "numero": 2,
+     "fase": 1,
+     "tema": "Familia",
+     "gramatica": "Artículos, género y plural",
+     "meta": "Entender a alguien que presenta a su familia",
+     "revision": ""
+    },
+    {
+     "numero": 3,
+     "fase": 1,
+     "tema": "Rutina diaria",
+     "gramatica": "Presente regular, verbos reflexivos",
+     "meta": "Seguir un vídeo de alguien contando su día",
+     "revision": ""
+    },
+    {
+     "numero": 4,
+     "fase": 1,
+     "tema": "Comer y comprar",
+     "gramatica": "Presente irregular, números",
+     "meta": "Entender precios y lo que dice un camarero",
+     "revision": "Revisión 1"
+    },
+    {
+     "numero": 5,
+     "fase": 2,
+     "tema": "Ciudad y direcciones",
+     "gramatica": "Preposiciones articuladas",
+     "meta": "Seguir indicaciones para llegar a un lugar",
+     "revision": ""
+    },
+    {
+     "numero": 6,
+     "fase": 2,
+     "tema": "El fin de semana pasado",
+     "gramatica": "Passato prossimo con avere",
+     "meta": "Entender a alguien que cuenta lo que hizo",
+     "revision": ""
+    },
+    {
+     "numero": 7,
+     "fase": 2,
+     "tema": "Viajes",
+     "gramatica": "Passato prossimo con essere",
+     "meta": "Seguir un relato de viaje de 5 minutos",
+     "revision": ""
+    },
+    {
+     "numero": 8,
+     "fase": 2,
+     "tema": "Gustos y opiniones",
+     "gramatica": "Mi piace, pronombres de objeto",
+     "meta": "Entender una entrevista de Easy Italian con subtítulos en italiano",
+     "revision": "Revisión 2"
+    },
+    {
+     "numero": 9,
+     "fase": 3,
+     "tema": "Recuerdos",
+     "gramatica": "Imperfetto, partículas ci y ne",
+     "meta": "Seguir una historia contada en pasado",
+     "revision": ""
+    },
+    {
+     "numero": 10,
+     "fase": 3,
+     "tema": "Planes y deseos",
+     "gramatica": "Futuro y condicional",
+     "meta": "Entender un episodio de Podcast Italiano para principiantes sin texto",
+     "revision": ""
+    },
+    {
+     "numero": 11,
+     "fase": 3,
+     "tema": "Noticias",
+     "gramatica": "Congiuntivo básico (penso che…)",
+     "meta": "Captar la idea principal de una noticia de televisión",
+     "revision": ""
+    },
+    {
+     "numero": 12,
+     "fase": 3,
+     "tema": "Series y películas",
+     "gramatica": "Repaso de lo que más cuesta",
+     "meta": "Ver un capítulo con subtítulos en italiano y seguir la trama",
+     "revision": "Revisión final"
+    }
+   ],
+   "rutina": [
+    {
+     "nombre": "Repaso Anki",
+     "min": 10,
+     "min_corta": 5,
+     "descripcion": "Reconocimiento italiano → significado, unas 15 nuevas"
+    },
+    {
+     "nombre": "Escucha intensiva",
+     "min": 15,
+     "min_corta": 10,
+     "descripcion": "Audio corto del nivel: sin texto, con texto, otra vez sin texto"
+    },
+    {
+     "nombre": "Escucha extensa",
+     "min": 15,
+     "min_corta": 10,
+     "descripcion": "Algo más largo por placer, sin parar (podcast, vídeo, serie con subtítulos en italiano)"
+    },
+    {
+     "nombre": "Lectura en voz baja",
+     "min": 5,
+     "min_corta": 0,
+     "descripcion": "Leer la transcripción murmurando"
+    }
+   ],
+   "nota": "Una vez por semana, cambia la escucha extensa por un capítulo de serie con subtítulos en italiano.",
+   "revisiones": {
+    "4": {
+     "video_pct": 40,
+     "podcast": "Idea general de un episodio para principiantes",
+     "tarjetas": 400
+    },
+    "8": {
+     "video_pct": 65,
+     "podcast": "Resumen con detalles de un episodio para principiantes",
+     "tarjetas": 800
+    },
+    "12": {
+     "video_pct": 80,
+     "podcast": "Idea general de un episodio intermedio",
+     "tarjetas": 1200
+    }
+   },
+   "recursos": [
+    {
+     "nombre": "Language Transfer, Complete Italian",
+     "para": "Base en audio",
+     "desde": 1,
+     "hasta": 2,
+     "url": "https://www.languagetransfer.org/"
+    },
+    {
+     "nombre": "Anki",
+     "para": "Repetición espaciada",
+     "desde": 1,
+     "hasta": 12,
+     "url": "https://apps.ankiweb.net/"
+    },
+    {
+     "nombre": "Coffee Break Italian",
+     "para": "Podcast por niveles",
+     "desde": 1,
+     "hasta": 3,
+     "url": "https://coffeebreaklanguages.com/"
+    },
+    {
+     "nombre": "Easy Italian (YouTube)",
+     "para": "Entrevistas en la calle con subtítulos",
+     "desde": 2,
+     "hasta": 12,
+     "url": "https://www.youtube.com/@EasyItalian"
+    },
+    {
+     "nombre": "Podcast Italiano",
+     "para": "Italiano lento con transcripciones",
+     "desde": 3,
+     "hasta": 12,
+     "url": "https://www.podcastitaliano.com/"
+    },
+    {
+     "nombre": "RaiPlay",
+     "para": "Series y noticias nativas",
+     "desde": 9,
+     "hasta": 12,
+     "url": "https://www.raiplay.it/"
+    }
+   ]
+  },
+  "de": {
+   "nombre": "Alemán",
+   "sesiones_por_etapa": 3,
+   "etapas": [
+    {
+     "numero": 1,
+     "fase": 1,
+     "tema": "Language Transfer, pistas 1 a 8",
+     "gramatica": "Sonidos (ü, ö, ei, ie, ch), palabras parecidas al inglés",
+     "meta": "Leer en voz alta una lista y reconocer 50 palabras",
+     "revision": ""
+    },
+    {
+     "numero": 2,
+     "fase": 1,
+     "tema": "Language Transfer + Coffee Break German 1–3",
+     "gramatica": "Pronombres, sein y haben, der/die/das",
+     "meta": "Entender una presentación lenta (nombre, origen, trabajo)",
+     "revision": ""
+    },
+    {
+     "numero": 3,
+     "fase": 1,
+     "tema": "Coffee Break + Nicos Weg A1, lecciones 1–5",
+     "gramatica": "Presente de verbos comunes, preguntas (wer, was, wo)",
+     "meta": "Seguir un diálogo de Nicos Weg con subtítulos en alemán",
+     "revision": ""
+    },
+    {
+     "numero": 4,
+     "fase": 1,
+     "tema": "Nicos Weg A1 + repaso",
+     "gramatica": "Números, horas, verbo en segunda posición",
+     "meta": "Entender precios, horas y fechas",
+     "revision": "Revisión 1"
+    },
+    {
+     "numero": 5,
+     "fase": 2,
+     "tema": "Nicos Weg A1 + primeros vídeos de Easy German",
+     "gramatica": "Acusativo (den, einen), negación (nicht, kein)",
+     "meta": "Entender un vídeo corto de Easy German con subtítulos en inglés",
+     "revision": ""
+    },
+    {
+     "numero": 6,
+     "fase": 2,
+     "tema": "Nicos Weg A1 + Coffee Break",
+     "gramatica": "Verbos separables (anrufen, aufstehen)",
+     "meta": "Reconocer el verbo cuando su prefijo queda al final",
+     "revision": ""
+    },
+    {
+     "numero": 7,
+     "fase": 2,
+     "tema": "Nicos Weg A1/A2 + Slow German",
+     "gramatica": "Perfekt (ich habe gemacht, ich bin gegangen)",
+     "meta": "Entender a alguien contando qué hizo el fin de semana",
+     "revision": ""
+    },
+    {
+     "numero": 8,
+     "fase": 2,
+     "tema": "Easy German + Slow German",
+     "gramatica": "Dativo (dem, einer) y preposiciones comunes",
+     "meta": "Entender un episodio de Slow German con transcripción",
+     "revision": "Revisión 2"
+    },
+    {
+     "numero": 9,
+     "fase": 3,
+     "tema": "Nicos Weg A2 + Easy German",
+     "gramatica": "Verbo al final en subordinadas (weil, dass, wenn)",
+     "meta": "Seguir una explicación con \"weil\" sin perderse",
+     "revision": ""
+    },
+    {
+     "numero": 10,
+     "fase": 3,
+     "tema": "Slow German + noticias lentas de DW",
+     "gramatica": "Modales, Präteritum de sein y haben",
+     "meta": "Entender la idea principal de una noticia lenta",
+     "revision": ""
+    },
+    {
+     "numero": 11,
+     "fase": 3,
+     "tema": "Easy German con subtítulos en alemán",
+     "gramatica": "Palabras compuestas: partirlas",
+     "meta": "Entender un vídeo de 10 min con subtítulos en alemán",
+     "revision": ""
+    },
+    {
+     "numero": 12,
+     "fase": 3,
+     "tema": "Repaso libre",
+     "gramatica": "Tarjetas difíciles",
+     "meta": "5 min de Easy German sin subtítulos",
+     "revision": "Revisión final"
+    }
+   ],
+   "rutina": [
+    {
+     "nombre": "Anki",
+     "min": 10,
+     "min_corta": null,
+     "descripcion": "Reconocimiento alemán → español, unas 15 nuevas"
+    },
+    {
+     "nombre": "Escuchar",
+     "min": 20,
+     "min_corta": null,
+     "descripcion": "Audio o vídeo del nivel: sin texto, con texto, otra vez sin texto"
+    },
+    {
+     "nombre": "Leer",
+     "min": 10,
+     "min_corta": null,
+     "descripcion": "Releer la transcripción o un texto corto del mismo nivel"
+    },
+    {
+     "nombre": "Voz alta",
+     "min": 5,
+     "min_corta": null,
+     "descripcion": "Repetir 4 o 5 frases imitando sonidos (ü, ö, ch, r)"
+    }
+   ],
+   "nota": "Etapas 1 y 2: solo audio y Anki, sin tareas de gramática.",
+   "revisiones": {
+    "4": {
+     "video_pct": 15,
+     "podcast": null,
+     "tarjetas": 250
+    },
+    "8": {
+     "video_pct": 35,
+     "podcast": null,
+     "tarjetas": 500
+    },
+    "12": {
+     "video_pct": 50,
+     "podcast": null,
+     "tarjetas": 800
+    }
+   },
+   "recursos": [
+    {
+     "nombre": "Language Transfer, Complete German",
+     "para": "Base en audio",
+     "desde": 1,
+     "hasta": 6,
+     "url": "https://www.languagetransfer.org/"
+    },
+    {
+     "nombre": "Anki",
+     "para": "Repetición espaciada con audio",
+     "desde": 1,
+     "hasta": 12,
+     "url": "https://apps.ankiweb.net/"
+    },
+    {
+     "nombre": "Coffee Break German",
+     "para": "Podcast para principiantes",
+     "desde": 1,
+     "hasta": 8,
+     "url": "https://coffeebreaklanguages.com/"
+    },
+    {
+     "nombre": "DW Nicos Weg",
+     "para": "Curso en vídeo A1–B1",
+     "desde": 3,
+     "hasta": 12,
+     "url": "https://learngerman.dw.com/"
+    },
+    {
+     "nombre": "Easy German (YouTube)",
+     "para": "Entrevistas con subtítulos",
+     "desde": 5,
+     "hasta": 12,
+     "url": "https://www.youtube.com/@EasyGerman"
+    },
+    {
+     "nombre": "Slow German",
+     "para": "Podcast lento",
+     "desde": 7,
+     "hasta": 12,
+     "url": null
+    },
+    {
+     "nombre": "DW noticias lentas",
+     "para": "Noticias leídas despacio",
+     "desde": 10,
+     "hasta": 12,
+     "url": "https://learngerman.dw.com/"
+    }
+   ]
+  }
+ }
+}
