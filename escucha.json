@@ -293,10 +293,10 @@
      ],
      "Escucha extensa": [
       {
-       "id": "Y9dDM6dMzjs",
-       "titulo": "PREPARATI CON ME in italiano - Learn Italian with Comprehensible Input",
-       "canal": "Learn Italian with Francesca",
-       "seg": 690
+       "id": "6pQ1hvphGmk",
+       "titulo": "Los verbos regulares al presente de indicativo en italiano",
+       "canal": "Italianeando",
+       "seg": 891
       }
      ]
     },
@@ -329,6 +329,24 @@
      ],
      "Escucha extensa": [
       {
+       "id": "Gaae6iw0z-I",
+       "titulo": "Verbos reflexivos y recíprocos en italiano",
+       "canal": "Italianeando",
+       "seg": 623
+      }
+     ]
+    },
+    {
+     "Escucha intensiva": [
+      {
+       "id": "40ao6UQlx1o",
+       "titulo": "Slow Italian for Beginners - Morning Routine in Easy Italian (Learn in Context)",
+       "canal": "Elisa's Italian School",
+       "seg": 507
+      }
+     ],
+     "Escucha extensa": [
+      {
        "id": "RFow6lZSthM",
        "titulo": "A Day With Our Dog in Slow Italian | Super Easy Italian 99",
        "canal": "Easy Italian",
@@ -347,28 +365,10 @@
      ],
      "Escucha extensa": [
       {
-       "id": "q9Au99vcG7A",
-       "titulo": "A Morning Walk in Slow Italian | Super Easy Italian 83",
-       "canal": "Easy Italian",
-       "seg": 880
-      }
-     ]
-    },
-    {
-     "Escucha intensiva": [
-      {
-       "id": "40ao6UQlx1o",
-       "titulo": "Slow Italian for Beginners - Morning Routine in Easy Italian (Learn in Context)",
-       "canal": "Elisa's Italian School",
-       "seg": 507
-      }
-     ],
-     "Escucha extensa": [
-      {
-       "id": "ld803wmZeDo",
-       "titulo": "16 Minute Conversation in Slow Italian: Our Ordinary Week | Super Easy Italian 98",
-       "canal": "Easy Italian",
-       "seg": 972
+       "id": "Y9dDM6dMzjs",
+       "titulo": "PREPARATI CON ME in italiano - Learn Italian with Comprehensible Input",
+       "canal": "Learn Italian with Francesca",
+       "seg": 690
       }
      ]
     }
