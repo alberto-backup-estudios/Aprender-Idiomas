@@ -36,7 +36,7 @@ def detalle(v):
 def pagina(plan, eventos, hoy, principal, guardar):
     nombre = lambda c: plan["idiomas"][c]["nombre"]
     idioma = st.segmented_control("Idioma", list(plan["idiomas"]), format_func=nombre, default=principal or "it",
-                                  key="idioma_videos") or principal or "it"
+                                  key="idioma_videos", required=True)
     p = logica.progreso(plan, eventos, idioma)
     etapa, cfg = p["etapa"], CFG[idioma]
     e = logica.etapas(plan, eventos, idioma)[etapa - 1]
@@ -57,16 +57,16 @@ def pagina(plan, eventos, hoy, principal, guardar):
         lista = recomendados(plan, eventos, idioma, hoy)
         if hay is not None and not lista:
             st.info("No quedan videos adecuados. Prueba con «Buscar más».")
-        for v in lista:
-            with st.container(border=True):
-                a, c = st.columns([1, 2])
+        columnas = st.columns(2)
+        for i, v in enumerate(lista):
+            with columnas[i % 2].container(border=True):
                 if v["miniatura"]:
-                    a.image(v["miniatura"])
+                    st.image(v["miniatura"], width="stretch")
                 titulo = v["titulo"].replace("[", "(").replace("]", ")")
-                c.markdown(f"**[{titulo}]({enlace(v)})**")
-                c.caption(detalle(v) + (" · con subtítulos" if v["subtitulos"] else ""))
-                veredicto = c.selectbox("Tu opinión", list(BOTONES), format_func=BOTONES.get, index=None,
-                                        placeholder="¿Qué te pareció?", key=f"v_{v['id']}", label_visibility="collapsed")
+                st.markdown(f"**[{titulo}]({enlace(v)})**")
+                st.caption(detalle(v) + (" · con subtítulos" if v["subtitulos"] else ""))
+                veredicto = st.selectbox("Tu opinión", list(BOTONES), format_func=BOTONES.get, index=None,
+                                         placeholder="¿Qué te pareció?", key=f"v_{v['id']}", label_visibility="collapsed")
                 if veredicto:
                     guardar("video", "Opinión guardada.", idioma=idioma, etapa=etapa, youtube_id=v["id"],
                             canal=v["canal"], titulo=v["titulo"], veredicto=veredicto)
@@ -74,8 +74,8 @@ def pagina(plan, eventos, hoy, principal, guardar):
     else:
         st.info("Falta la clave gratuita de YouTube para que la app elija los videos. "
                 "Mientras tanto, estos enlaces abren las búsquedas de tu etapa.")
-    st.subheader("Buscar en YouTube")
-    for q in youtube.consultas(cfg, etapa, n):
-        st.markdown(f"- [{q}](https://www.youtube.com/results?search_query={quote_plus(q)})")
-    for canal in cfg["canales"]:
-        st.markdown(f"- Canal recomendado: [{canal}](https://www.youtube.com/@{canal})")
+    with st.expander("Buscar por tu cuenta en YouTube", expanded=not llave):
+        for q in youtube.consultas(cfg, etapa, n):
+            st.markdown(f"- [{q}](https://www.youtube.com/results?search_query={quote_plus(q)})")
+        for canal in cfg["canales"]:
+            st.markdown(f"- Canal recomendado: [{canal}](https://www.youtube.com/@{canal})")

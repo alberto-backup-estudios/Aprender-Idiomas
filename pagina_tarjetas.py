@@ -60,10 +60,19 @@ def deshacer(drive):
     st.session_state.pop("vista", None)
 
 
+def pie(drive, r):
+    a, b, c = st.columns(3)
+    a.metric("Por repasar", r["pendientes"])
+    b.metric("Nuevas por ver", r["nuevas"])
+    c.metric("Maduras", r["maduras"], help="Tarjetas con un plazo de 21 días o más. Son las que cuentan en las revisiones.")
+    if "ultimo" in st.session_state:
+        st.button("Deshacer la última respuesta", on_click=deshacer, args=(drive,), type="tertiary")
+
+
 def pagina(plan, drive, hoy, principal):
     nombre = lambda c: plan["idiomas"][c]["nombre"]
     idioma = st.segmented_control("Idioma", list(plan["idiomas"]), format_func=nombre, default=principal or "it",
-                                  key="idioma_tarjetas") or principal or "it"
+                                  key="idioma_tarjetas", required=True)
     mazo = cargar_mazo(drive, idioma)
     if not mazo:
         st.warning("No encuentro el mazo en Google Drive. Revisa que Drive esté abierto.")
@@ -71,14 +80,8 @@ def pagina(plan, drive, hoy, principal):
     max_nuevas = sr.NUEVAS_POR_DIA if idioma == principal else 0
     est = estados(drive)
     r = sr.resumen(mazo["tarjetas"], est, hoy, max_nuevas)
-    a, b, c = st.columns(3)
-    a.metric("Por repasar", r["pendientes"])
-    b.metric("Nuevas por ver", r["nuevas"])
-    c.metric("Maduras", r["maduras"], help="Tarjetas con un plazo de 21 días o más. Son las que cuentan en las revisiones.")
     if idioma != principal:
         st.caption(f"Hoy no toca {nombre(idioma).lower()}: solo repaso, sin tarjetas nuevas.")
-    if "ultimo" in st.session_state:
-        st.button("Deshacer la última respuesta", on_click=deshacer, args=(drive,), type="tertiary")
 
     t = r["siguiente"]
     if not t:
@@ -86,9 +89,10 @@ def pagina(plan, drive, hoy, principal):
             registro_repasos(drive).leer()
             st.session_state["sin_subir"] = 0
         st.success("Listo por hoy: no quedan tarjetas.")
+        pie(drive, r)
         return
     vista = st.session_state.get("vista") == t["id"]
-    with st.container(border=True):
+    with st.container(border=True, key="tarjeta"):
         st.markdown(f"## {t['palabra']}")
         if t["frase"]:
             st.markdown(f"*{t['frase']}*")
@@ -113,8 +117,10 @@ def pagina(plan, drive, hoy, principal):
         if t["id"] not in est:
             b.button("Ya la sé, no mostrar más", on_click=responder, args=(drive, idioma, t["id"], "sabida", hoy),
                      width="stretch")
+        pie(drive, r)
         return
     for col, (nota, texto) in zip(st.columns(4), sr.NOTAS.items()):
         dias = sr.responder(est.get(t["id"]), nota, hoy)["dias"]
         col.button(f"{texto} · {sr.plazo(dias)}", key=f"nota_{nota}", shortcut=TECLAS[nota], width="stretch",
                    on_click=responder, args=(drive, idioma, t["id"], nota, hoy))
+    pie(drive, r)

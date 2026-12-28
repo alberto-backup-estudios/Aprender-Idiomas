@@ -8,3 +8,12 @@ gatherUsageStats = false
 
 [client]
 toolbarMode = "viewer"
+
+[theme]
+baseRadius = "medium"
+
+[theme.light]
+primaryColor = "#2f6f9f"
+
+[theme.dark]
+primaryColor = "#5aa3d6"
