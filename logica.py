@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta
 
 CAMPOS_EDITABLES = ("tema", "gramatica", "meta")
-ESTUDIO = ("sesion", "anki_cruzado", "avance", "revision", "repaso")
+ESTUDIO = ("sesion", "anki_cruzado", "avance", "prueba", "revision", "repaso")
 
 
 def inicio(eventos):

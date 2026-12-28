@@ -14,11 +14,28 @@ def en_etapa(idioma, etapa, sesiones):
     return [ev("avance", idioma=idioma, de=i, a=i + 1) for i in range(1, etapa)] + [ses(idioma) for _ in range(sesiones)]
 
 
-@pytest.mark.parametrize("video,maduras,esperado", [
-    (35, 340, "ok"), (34, 340, "bajo"), (35, 339, "bajo"), (25, 300, "bajo"), (24, 400, "muy_bajo"),
-    (40, 299, "muy_bajo"), (100, 1000, "ok")])
-def test_veredicto(plan, video, maduras, esperado):
-    assert revisiones.veredicto(plan["idiomas"]["it"]["revisiones"]["4"], video, maduras) == esperado
+@pytest.mark.parametrize("video,esperado", [(100, "ok"), (35, "ok"), (34, "bajo"), (25, "bajo"), (24, "muy_bajo")])
+def test_veredicto(plan, video, esperado):
+    assert revisiones.veredicto(plan["idiomas"]["it"]["revisiones"]["4"], video) == esperado
+
+
+def test_veredicto_con_meta_baja(plan):
+    meta = plan["idiomas"]["de"]["revisiones"]["4"]
+    assert [revisiones.veredicto(meta, x) for x in (0, 7, 8, 10)] == ["muy_bajo", "muy_bajo", "bajo", "ok"]
+
+
+def test_las_tarjetas_no_cambian_el_veredicto(plan):
+    assert {revisiones.evaluar(plan, "it", 4, 40, n)["veredicto"] for n in (0, 225, 400)} == {"ok"}
+
+
+def test_prueba_espera_evaluacion(plan):
+    e = en_etapa("it", 4, 6) + [ev("prueba", **revisiones.prueba("it", 4, "9sn8lJ_ZVyo", " Salen de noche "))]
+    s = revisiones.estado(plan, e, "it")
+    assert (s["paso"], s["prueba"]["resumen"], s["opciones"]) == ("evaluacion", "Salen de noche", [])
+    e.append(revisar(plan, "it", 4, 40, 100))
+    assert revisiones.estado(plan, e, "it")["paso"] == "decidir"
+    with pytest.raises(ValueError):
+        revisiones.prueba("it", 4, "x", "  ")
 
 
 def test_criterio_fase_2(plan):
@@ -34,7 +51,7 @@ def test_criterio_fase_2(plan):
 
 
 def test_aleman_repite_dos_etapas(plan):
-    e = en_etapa("de", 4, 3) + [revisar(plan, "de", 4, 15, 100)]
+    e = en_etapa("de", 4, 3) + [revisar(plan, "de", 4, 5, 100)]
     s = revisiones.estado(plan, e, "de")
     assert (s["propone"], s["opciones"]) == (3, [3, 4, 5])
     e.append(ev("avance", idioma="de", de=4, a=3))

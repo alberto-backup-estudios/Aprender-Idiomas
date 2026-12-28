@@ -5,11 +5,11 @@ SESIONES_DOS_SEMANAS = 6
 MIN_SESIONES_REFUERZO = 3
 
 
-def veredicto(meta, video_pct, maduras):
-    diferencia, proporcion = video_pct - meta["video_pct"], maduras / meta["tarjetas"]
-    if diferencia < -15 or proporcion < 0.75:
-        return "muy_bajo"
-    return "ok" if diferencia >= -5 and proporcion >= 0.85 else "bajo"
+def veredicto(meta, video_pct):
+    """Solo cuenta lo que entendió; las tarjetas maduras se guardan como dato (sección 0)."""
+    diferencia = video_pct - meta["video_pct"]
+    # Con metas de 15 % la resta sola nunca daría «muy_bajo».
+    return "muy_bajo" if diferencia < -15 or video_pct < meta["video_pct"] / 2 else "ok" if diferencia >= -5 else "bajo"
 
 
 def destino(plan, idioma, etapa, resultado):
@@ -21,17 +21,24 @@ def destino(plan, idioma, etapa, resultado):
     return etapa + 1 if etapa < len(p["etapas"]) else None
 
 
-def evaluar(plan, idioma, etapa, video_pct, maduras, podcast_ok=None, podcast=""):
-    """Campos del evento «revision», listos para Registro.agregar."""
+def evaluar(plan, idioma, etapa, video_pct, maduras, podcast_ok=None, comentario=""):
+    """Campos del evento «revision», listos para Registro.agregar. Lo registra Claude al evaluar la prueba."""
     meta = plan["idiomas"][idioma]["revisiones"].get(str(etapa))
     if not meta:
         raise ValueError(f"La etapa {etapa} no tiene revisión.")
     if not 0 <= video_pct <= 100 or maduras < 0:
         raise ValueError("El porcentaje va de 0 a 100 y las tarjetas no pueden ser negativas.")
-    v = veredicto(meta, video_pct, maduras)
+    v = veredicto(meta, video_pct)
     return {"idioma": idioma, "etapa": etapa, "video_pct": video_pct, "maduras": maduras, "podcast_ok": podcast_ok,
-            "podcast": podcast.strip(), "meta_video_pct": meta["video_pct"], "meta_tarjetas": meta["tarjetas"],
+            "comentario": comentario.strip(), "meta_video_pct": meta["video_pct"], "meta_tarjetas": meta["tarjetas"],
             "veredicto": v, "propone": destino(plan, idioma, etapa, v)}
+
+
+def prueba(idioma, etapa, video, resumen, podcast=""):
+    """Campos del evento «prueba»: lo que Alberto escribió en español sobre lo que entendió."""
+    if not resumen.strip():
+        raise ValueError("Escribe lo que entendiste, aunque sea poco.")
+    return {"idioma": idioma, "etapa": etapa, "video": video, "resumen": resumen.strip(), "podcast": podcast.strip()}
 
 
 def historial(eventos, idioma):
@@ -41,18 +48,21 @@ def historial(eventos, idioma):
 def estado(plan, eventos, idioma):
     """Qué se puede hacer al completar la etapa.
 
-    paso: «estudiar» (faltan sesiones), «revision» (abrir el asistente), «decidir» (elegir una opción) o «fin».
+    paso: «estudiar» (faltan sesiones), «revision» (escribir la prueba), «evaluacion» (falta que Claude la evalúe), «decidir» (elegir una opción) o «fin».
     opciones: etapas a las que se puede ir; se guardan como evento «avance» con de=etapa y a=opción.
     """
     p = logica.progreso(plan, eventos, idioma)
     etapa, meta = p["etapa"], plan["idiomas"][idioma]["revisiones"].get(str(p["etapa"]))
-    hecha = next((e for e in reversed(historial(eventos, idioma))
-                  if e["etapa"] == etapa and e["ts"] > p["desde"]), None)
-    res = {"paso": "estudiar", "etapa": etapa, "meta": meta, "revision": hecha, "propone": None, "opciones": []}
+    def ultima(tipo):
+        return next((e for e in reversed(logica.vigentes(eventos)) if e["tipo"] == tipo and e["idioma"] == idioma
+                     and e["etapa"] == etapa and e["ts"] > p["desde"]), None)
+
+    hecha, escrita = ultima("revision"), ultima("prueba")
+    res = {"paso": "estudiar", "etapa": etapa, "meta": meta, "revision": hecha, "prueba": escrita, "propone": None, "opciones": []}
     if not p["completa"]:
         return res
     if meta and not hecha:
-        return {**res, "paso": "revision"}
+        return {**res, "paso": "evaluacion" if escrita else "revision"}
     propone = hecha["propone"] if hecha else destino(plan, idioma, etapa, "ok")
     opciones = {etapa, propone} | (set() if p["ultima"] else {etapa + 1})
     return {**res, "paso": "decidir" if propone else "fin", "propone": propone, "opciones": sorted(opciones - {None})}
