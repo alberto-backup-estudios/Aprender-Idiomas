@@ -403,10 +403,10 @@
      ],
      "Escucha extensa": [
       {
-       "id": "Er843Ktu84I",
-       "titulo": "Aperitivo in Slow Italian | Super Easy Italian 87",
-       "canal": "Easy Italian",
-       "seg": 630
+       "id": "nDznXrt2Gvo",
+       "titulo": "Aprende los NÚMEROS en ITALIANO con ejemplos reales (Edad, precios y horas)",
+       "canal": "Italianisimo",
+       "seg": 551
       }
      ]
     },
@@ -439,10 +439,10 @@
      ],
      "Escucha extensa": [
       {
-       "id": "dsMWqw2RKcA",
-       "titulo": "Eating Pizza in Slow Italian | Super Easy Italian 67",
-       "canal": "Easy Italian",
-       "seg": 802
+       "id": "S2E5GiosMpA",
+       "titulo": "Verbos irregulares DARE, DIRE y FARE",
+       "canal": "Italianeando",
+       "seg": 742
       }
      ]
     },
@@ -457,10 +457,10 @@
      ],
      "Escucha extensa": [
       {
-       "id": "H-biNzmUCHM",
-       "titulo": "How Much Does €10 Get You in Milan, Italy? | Easy Italian 233",
-       "canal": "Easy Italian",
-       "seg": 674
+       "id": "x8jzch6VZOM",
+       "titulo": "Verbos ANDARE(ir) y VENIRE(venir) en italiano, súper importantes!",
+       "canal": "Italianeando",
+       "seg": 926
       }
      ]
     },
@@ -1609,6 +1609,12 @@
     {
      "Escuchar": [
       {
+       "id": "f4ejG2B6W30",
+       "titulo": "Alemán para principiantes (A1/A2) | Deutschtrainer: Números",
+       "canal": "Deutsch lernen mit der DW",
+       "seg": 167
+      },
+      {
        "id": "p1dci7nBJRo",
        "titulo": "Deutsch lernen (A1) | Nicos Weg | Folge 9: Zahlen von 1 bis 100",
        "canal": "Deutsch lernen mit der DW",
@@ -1643,10 +1649,10 @@
     {
      "Escuchar": [
       {
-       "id": "NsqA8_SmdVI",
-       "titulo": "How to Tell the Time in German",
-       "canal": "Easy German",
-       "seg": 595
+       "id": "9U_iyTCVg9U",
+       "titulo": "¿Cómo se dicen las HORAS en ALEMÁN? 🤔 | Curso de Alemán Básico 🇩🇪",
+       "canal": "AndyGM en Berlín",
+       "seg": 614
       },
       {
        "id": "SEV3kmyQCII",
@@ -1671,6 +1677,12 @@
     {
      "Escuchar": [
       {
+       "id": "N3YEqQAOp8I",
+       "titulo": "Cómo estructurar oraciones en alemán: Necesitas saber ESTO en nivel A1",
+       "canal": "Alemán Explicado",
+       "seg": 481
+      },
+      {
        "id": "ySrfaSqtdfw",
        "titulo": "Deutsch lernen (A1) | Nicos Weg | Folge 49: Mengen und Preise",
        "canal": "Deutsch lernen mit der DW",
@@ -1693,12 +1705,6 @@
        "titulo": "Days of the Week | Super Easy German (82)",
        "canal": "Easy German",
        "seg": 266
-      },
-      {
-       "id": "FNJD6CKFDUs",
-       "titulo": "Talking about opening hours in German | Super Easy German (134)",
-       "canal": "Easy German",
-       "seg": 308
       }
      ]
     }
