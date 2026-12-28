@@ -17,6 +17,8 @@ Versión 1 · 21 de diciembre de 2026 · Autor: Alberto
 - **Zona horaria (D9)**: la del PC.
 - **Repositorio**: público, por si a alguien le sirve. Sin datos de avance, claves ni correos.
 - **Tarjetas (cambia D8)**: se estudian dentro de la app, sin instalar Anki. La repetición espaciada está en `tarjetas.py`, con 15 nuevas al día en el idioma que toca y solo repaso en el otro. Las maduras (21 días o más) se cuentan solas. Los mazos (Goethe A1 traducido al español y 4350 Palabras en italiano) están en Google Drive, no en este repositorio; `preparar_mazos.py` los convierte.
+- **Explicaciones en español (28 de diciembre de 2026; cambia 5.2 y 5.5)**: las explicaciones van en español o en el idioma que se aprende, nunca en inglés. Salen Language Transfer y Coffee Break.
+- **Qué escuchar (28 de diciembre de 2026)**: cada sesión tiene videos concretos en `escucha.json`, en lugar de enlaces a sitios generales.
 - **Sin cambios**: D7.
 
 ---

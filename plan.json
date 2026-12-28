@@ -157,20 +157,6 @@
    },
    "recursos": [
     {
-     "nombre": "Language Transfer, Complete Italian",
-     "para": "Base en audio",
-     "desde": 1,
-     "hasta": 2,
-     "url": "https://www.languagetransfer.org/"
-    },
-    {
-     "nombre": "Coffee Break Italian",
-     "para": "Podcast por niveles",
-     "desde": 1,
-     "hasta": 3,
-     "url": "https://coffeebreaklanguages.com/"
-    },
-    {
      "nombre": "Easy Italian (YouTube)",
      "para": "Entrevistas en la calle con subtítulos",
      "desde": 2,
@@ -200,15 +186,15 @@
     {
      "numero": 1,
      "fase": 1,
-     "tema": "Language Transfer, pistas 1 a 8",
-     "gramatica": "Sonidos (ü, ö, ei, ie, ch), palabras parecidas al inglés",
+     "tema": "Sonidos y saludos",
+     "gramatica": "Sonidos (ü, ö, ei, ie, ch)",
      "meta": "Leer en voz alta una lista y reconocer 50 palabras",
      "revision": ""
     },
     {
      "numero": 2,
      "fase": 1,
-     "tema": "Language Transfer + Coffee Break German 1–3",
+     "tema": "Presentaciones",
      "gramatica": "Pronombres, sein y haben, der/die/das",
      "meta": "Entender una presentación lenta (nombre, origen, trabajo)",
      "revision": ""
@@ -216,7 +202,7 @@
     {
      "numero": 3,
      "fase": 1,
-     "tema": "Coffee Break + Nicos Weg A1, lecciones 1–5",
+     "tema": "Primeros diálogos: Nicos Weg A1, lecciones 1 a 8",
      "gramatica": "Presente de verbos comunes, preguntas (wer, was, wo)",
      "meta": "Seguir un diálogo de Nicos Weg con subtítulos en alemán",
      "revision": ""
@@ -240,7 +226,7 @@
     {
      "numero": 6,
      "fase": 2,
-     "tema": "Nicos Weg A1 + Coffee Break",
+     "tema": "Rutina diaria: Nicos Weg A1",
      "gramatica": "Verbos separables (anrufen, aufstehen)",
      "meta": "Reconocer el verbo cuando su prefijo queda al final",
      "revision": ""
@@ -339,20 +325,6 @@
     }
    },
    "recursos": [
-    {
-     "nombre": "Language Transfer, Complete German",
-     "para": "Base en audio",
-     "desde": 1,
-     "hasta": 6,
-     "url": "https://www.languagetransfer.org/"
-    },
-    {
-     "nombre": "Coffee Break German",
-     "para": "Podcast para principiantes",
-     "desde": 1,
-     "hasta": 8,
-     "url": "https://coffeebreaklanguages.com/"
-    },
     {
      "nombre": "DW Nicos Weg",
      "para": "Curso en vídeo A1–B1",
