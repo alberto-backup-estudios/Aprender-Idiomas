@@ -1,12 +1,25 @@
 """Lógica pura: todo el estado se deduce de la lista de eventos."""
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 CAMPOS_EDITABLES = ("tema", "gramatica", "meta")
+ESTUDIO = ("sesion", "anki_cruzado", "avance", "revision", "repaso")
+
+
+def inicio(eventos):
+    """Fecha (AAAA-MM-DD) del último evento «reinicio», o None."""
+    return max(((e["ts"], e["fecha"]) for e in eventos if e["tipo"] == "reinicio"), default=(None, None))[1]
+
+
+def _dia(e):
+    return e.get("fecha") or e.get("dia") or datetime.fromisoformat(e["ts"]).astimezone().date().isoformat()
 
 
 def vigentes(eventos):
+    """Eventos que cuentan: sin borrados ni repetidos, y sin el estudio anterior al último reinicio."""
+    desde = inicio(eventos)
     borrados = {e["ref"] for e in eventos if e["tipo"] == "borrar"}
-    unicos = {e["id"]: e for e in eventos if e["tipo"] != "borrar" and e["id"] not in borrados}
+    unicos = {e["id"]: e for e in eventos if e["tipo"] not in ("borrar", "reinicio") and e["id"] not in borrados
+              and not (desde and e["tipo"] in ESTUDIO and _dia(e) < desde)}
     return sorted(unicos.values(), key=lambda e: (e["ts"], e["id"]))
 
 
@@ -21,7 +34,7 @@ def que_toca(plan, dia):
 def progreso(plan, eventos, idioma):
     """Etapa actual y sesiones hechas desde el último avance."""
     total = len(plan["idiomas"][idioma]["etapas"])
-    etapa, hechas = 1, 0
+    etapa, hechas, desde = 1, 0, ""
     for e in vigentes(eventos):
         if e.get("idioma") != idioma:
             continue
@@ -29,9 +42,9 @@ def progreso(plan, eventos, idioma):
             hechas += 1
         # Si los dos PCs registran el mismo avance, el segundo ya no parte de la etapa actual.
         elif e["tipo"] == "avance" and e["de"] == etapa and 1 <= e["a"] <= total:
-            etapa, hechas = e["a"], 0
+            etapa, hechas, desde = e["a"], 0, e["ts"]
     objetivo = plan["idiomas"][idioma]["sesiones_por_etapa"]
-    return {"etapa": etapa, "hechas": hechas, "objetivo": objetivo,
+    return {"etapa": etapa, "hechas": hechas, "objetivo": objetivo, "desde": desde,
             "completa": hechas >= objetivo, "ultima": etapa == total}
 
 

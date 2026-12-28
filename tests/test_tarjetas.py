@@ -42,3 +42,10 @@ def test_limpieza_italiano():
     assert partir_ejemplo("Ho un gatto. (Tengo un gato.)") == ("Ho un gatto.", "Tengo un gato.")
 
 
+
+
+def test_reinicio_deja_las_tarjetas_como_nuevas():
+    r = [{"id": "1", "ts": "2026-12-21T19:00:00+00:00", "tipo": "repaso", "tarjeta": "a", "nota": "bien", "dia": "2026-12-21"},
+         {"id": "2", "ts": "2026-12-28T19:00:00+00:00", "tipo": "reinicio", "fecha": "2027-01-04"},
+         {"id": "3", "ts": "2027-01-04T19:00:00+00:00", "tipo": "repaso", "tarjeta": "b", "nota": "bien", "dia": "2027-01-04"}]
+    assert set(sr.estados(r)) == {"b"}

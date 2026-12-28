@@ -55,12 +55,12 @@ def bloque(seg):
     return "intensiva" if 180 <= seg < 600 else "extensa" if 600 <= seg <= 1800 else ""
 
 
-def nivel(fase, valoraciones, etapa):
-    """Índice del nivel que se busca: baja o sube un escalón tras 3 avisos en la misma etapa."""
+def nivel(fase, valoraciones, etapa, refuerzo=False):
+    """Índice del nivel que se busca: baja o sube un escalón tras 3 avisos en la misma etapa; con refuerzo, baja uno."""
     v = [x["veredicto"] for x in valoraciones if x.get("etapa") == etapa]
     d, f = v.count("dificil"), v.count("facil")
     ajuste = -1 if d >= 3 and d > f else 1 if f >= 3 and f > d else 0
-    return max(0, min(2, fase - 1 + ajuste))
+    return max(0, min(2, fase - 1 + max(-1, ajuste - refuerzo)))
 
 
 def consultas(cfg, etapa, nivel_, interes=""):
@@ -183,9 +183,9 @@ class Buscador:
         self.ruta.parent.mkdir(parents=True, exist_ok=True)
         self.ruta.write_text(json.dumps(self.datos, ensure_ascii=False), encoding="utf-8")
 
-    def recomendados(self, idioma, cfg, etapa, fase, valoraciones, hoy, cantidad=4):
+    def recomendados(self, idioma, cfg, etapa, fase, valoraciones, hoy, cantidad=4, refuerzo=False):
         afinidad, bloqueados, vistos = perfil(valoraciones)
-        n = nivel(fase, valoraciones, etapa)
+        n = nivel(fase, valoraciones, etapa, refuerzo)
         res = [{**v, "puntaje": puntaje(v, cfg, etapa, fase, n, afinidad, hoy)}
                for v in self.candidatos(idioma, etapa, hoy) or [] if sirve(v, cfg, idioma, bloqueados, vistos)]
         return elegir(res, cantidad)

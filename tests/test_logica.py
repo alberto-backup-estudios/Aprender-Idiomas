@@ -63,3 +63,15 @@ def test_edicion(plan):
     x = logica.etapas(plan, e, "it")[1]
     assert (x["tema"], x["numero"]) == ("Amigos", 2)
     assert plan["idiomas"]["it"]["etapas"][1]["tema"] == "Familia"
+
+
+def test_reinicio(plan):
+    viejo = [ses("it", "2026-12-21"), ev("avance", idioma="it", de=1, a=2), ev("edicion", idioma="it", etapa=2, cambios={"tema": "X"})]
+    viejo[1]["ts"] = "2026-12-21T15:00:00+00:00"
+    r = {**ev("reinicio", fecha="2027-01-04"), "ts": "2026-12-28T15:00:00+00:00"}
+    e = viejo + [r, ses("it", "2026-12-30")]
+    p = logica.progreso(plan, e, "it")
+    assert logica.inicio(e) == "2027-01-04" and logica.inicio(viejo) is None
+    assert (p["etapa"], p["hechas"]) == (1, 0) and logica.racha(plan, e, date(2027, 1, 4)) == 0
+    assert logica.etapas(plan, e, "it")[1]["tema"] == "X"
+    assert logica.progreso(plan, e + [ses("it", "2027-01-04")], "it")["hechas"] == 1
